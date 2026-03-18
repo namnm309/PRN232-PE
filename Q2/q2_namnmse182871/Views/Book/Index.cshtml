@@ -1,0 +1,72 @@
+@model q2_namnmse182871.Models.BookListPageViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Book List</title>
+</head>
+<body>
+    <h2>List of books</h2>
+
+    <form method="get" action="/Book">
+        <label for="sl_authors">Filter by author:</label>
+        <select name="authorId" id="sl_authors">
+            @if (!Model.SelectedAuthorId.HasValue || Model.SelectedAuthorId.Value == 0)
+            {
+                <option id="op_0" value="" selected>All authors</option>
+            }
+            else
+            {
+                <option id="op_0" value="">All authors</option>
+            }
+
+            @foreach (var author in Model.Authors)
+            {
+                if (Model.SelectedAuthorId == author.AuthorId)
+                {
+                    <option id="op_@author.AuthorId" value="@author.AuthorId" selected>@author.Name</option>
+                }
+                else
+                {
+                    <option id="op_@author.AuthorId" value="@author.AuthorId">@author.Name</option>
+                }
+            }
+        </select>
+        <input id="bt_filter" type="submit" value="Filter" />
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>BookId</th>
+                <th>Title</th>
+                <th>Publication Year</th>
+                <th>Authors</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td id="td_bookId_@book.BookId">@book.BookId</td>
+                    <td id="td_title_@book.BookId">@book.Title</td>
+                    <td id="td_publicationYear_@book.BookId">@book.PublicationYear</td>
+                    <td id="td_authors_@book.BookId">
+                        @foreach (var author in book.Authors)
+                        {
+                            <div id="div_@(book.BookId)_@(author.AuthorId)">@author.Name</div>
+                        }
+                    </td>
+                    <td id="td_action_@book.BookId">
+                        <a id="a_@book.BookId" href="/Book/@book.BookId">View Details</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

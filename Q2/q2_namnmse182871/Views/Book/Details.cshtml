@@ -1,0 +1,39 @@
+@model q2_namnmse182871.Models.BookDetailViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Book Detail</title>
+</head>
+<body>
+    <h2>Book's detail</h2>
+
+    <p><strong>BookId:</strong> <span id="span_bookId">@Model.BookId</span></p>
+    <p><strong>Title:</strong> <span id="span_title">@Model.Title</span></p>
+    <p><strong>Publication year:</strong> <span id="span_publicationYear">@Model.PublicationYear</span></p>
+
+    <h3>Authors:</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>AuthorId</th>
+                <th>AuthorName</th>
+                <th>BirthYear</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var author in Model.Authors)
+            {
+                <tr>
+                    <td id="td_authorId_@author.AuthorId">@author.AuthorId</td>
+                    <td id="td_authorName_@author.AuthorId">@author.Name</td>
+                    <td id="td_birthYear_@author.AuthorId">@author.BirthYear</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>
